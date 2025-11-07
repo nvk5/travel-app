@@ -1,22 +1,15 @@
-<script lang="ts">
-import { defineComponent } from 'vue'
-import { mapActions, mapWritableState } from 'pinia'
+<script setup lang="ts">
+import { ref } from 'vue'
 import { useAuthStore } from '@/stores/auth.ts'
 
-export default defineComponent({
-  data: () => ({
-    user: '',
-    password: '',
-  }),
-  methods: {
-    ...mapActions(useAuthStore, ['login']),
-  },
-})
+const authStore = useAuthStore()
+const user = ref<string>('')
+const password = ref<string>('')
 </script>
 
 <template>
   <div class="login">
-    <form class="form" @submit.prevent="login(user)">
+    <form class="form" @submit.prevent="authStore.login(user)">
       <h1>Login</h1>
       <label for="username">Username</label>
       <input v-model="user" name="username" class="input" required />

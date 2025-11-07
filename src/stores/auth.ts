@@ -1,29 +1,21 @@
 import { defineStore } from 'pinia'
 import router from '@/router'
+import { computed, ref } from 'vue'
 
-interface AuthData {
-  username: string
-  password: string
-}
+export const useAuthStore = defineStore('auth', () => {
+  const username = ref<string>(localStorage.getItem('username') ?? '')
 
-export const useAuthStore = defineStore('auth', {
-  state: (): AuthData => ({
-    username: localStorage.getItem('username') ?? '',
-    password: '',
-  }),
-  actions: {
-    login(name: string) {
-      this.username = name
-      localStorage.setItem('username', name)
-      router.push({ name: 'home' })
-    },
-    logout() {
-      this.username = ''
-      localStorage.removeItem('username')
-      router.push({ name: 'login' })
-    },
-  },
-  getters: {
-    isLoggedIn: (state) => !!state.username,
-  },
+  function login(name: string) {
+    username.value = name
+    localStorage.setItem('username', name)
+    router.push({ name: 'home' })
+  }
+  function logout() {
+    username.value = ''
+    localStorage.removeItem('username')
+    router.push({ name: 'login' })
+  }
+  const isLoggedIn = computed<boolean>(() => !!username.value)
+
+  return { logout, login, isLoggedIn }
 })

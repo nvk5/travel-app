@@ -1,11 +1,11 @@
-<script lang="ts">
-import { defineComponent } from 'vue'
+<script setup lang="ts">
+import { useRouter } from 'vue-router'
 
-export default defineComponent({})
+const router = useRouter()
 </script>
 
 <template>
   <span class="go-back">
-    <button @click="$router.back()">go back</button>
+    <button @click="router.back()">go back</button>
   </span>
 </template>

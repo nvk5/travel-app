@@ -1,23 +1,14 @@
-<script lang="ts">
-import { defineComponent } from 'vue'
+<script setup lang="ts">
+import { computed, defineComponent } from 'vue'
 import { type IData } from '@/types/dataBase.ts'
 import { sourceData } from '@/data.ts'
 import ExperienceCard from '@/components/ExperienceCard.vue'
 import GoBack from '@/components/GoBack.vue'
 
-export default defineComponent({
-  components: {
-    ExperienceCard,
-    GoBack,
-  },
-  props: {
-    id: { type: Number, required: true },
-  },
-  computed: {
-    destination(): IData | undefined {
-      return sourceData.destinations.find((d) => d.id === this.id)
-    },
-  },
+const props = defineProps<{ id: number }>()
+
+const destination = computed<IData | undefined>(() => {
+  return sourceData.destinations.find((d) => d.id === props.id)
 })
 </script>
 

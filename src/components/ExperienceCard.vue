@@ -1,21 +1,16 @@
-<script lang="ts">
-import { defineComponent, type PropType } from 'vue'
+<script setup lang="ts">
 import type { IExperiences } from '@/types/dataBase.ts'
 
-export default defineComponent({
-  props: {
-    experience: {
-      type: Object as PropType<IExperiences>,
-      required: true,
-    },
-  },
-})
+const props = defineProps<{ experience: IExperiences }>()
 </script>
 
 <template>
   <div class="card">
-    <img :src="`/images/${experience.image}`" :alt="experience.name" />
-    <span class="card__text">{{ experience.name }}</span>
+    <img
+      :src="`/images/${props.experience.image}`"
+      :alt="props.experience.name"
+    />
+    <span class="card__text">{{ props.experience.name }}</span>
   </div>
 </template>
 

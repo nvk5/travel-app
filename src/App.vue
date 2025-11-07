@@ -1,9 +1,5 @@
-<script lang="ts">
-import { defineComponent } from 'vue'
+<script setup lang="ts">
 import TheNavigation from '@/components/TheNavigation.vue'
-export default defineComponent({
-  components: { TheNavigation },
-})
 </script>
 
 <template>

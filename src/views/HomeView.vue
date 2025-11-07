@@ -1,12 +1,9 @@
-<script lang="ts">
+<script setup lang="ts">
 import { sourceData } from '@/data.ts'
-import { defineComponent } from 'vue'
-import type { IDestinations } from '@/types/dataBase.ts'
-export default defineComponent({
-  data: (): IDestinations => ({
-    destinations: sourceData.destinations,
-  }),
-})
+import { ref } from 'vue'
+import type { IData } from '@/types/dataBase.ts'
+
+const destinations = ref<IData[]>(sourceData.destinations)
 </script>
 
 <template>

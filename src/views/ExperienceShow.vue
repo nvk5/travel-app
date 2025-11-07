@@ -1,23 +1,20 @@
-<script lang="ts">
-import { defineComponent } from 'vue'
+<script setup lang="ts">
+import { computed } from 'vue'
 import { sourceData } from '@/data.ts'
 import type { IExperiences, IData } from '@/types/dataBase.ts'
 
-export default defineComponent({
-  props: {
-    id: { type: Number, required: true },
-    experienceSlug: { type: String, required: true },
-  },
-  computed: {
-    destination(): IData | undefined {
-      return sourceData.destinations.find((d) => d.id === this.id)
-    },
-    experience(): IExperiences | undefined {
-      return this.destination?.experiences.find(
-        (exp) => exp.slug === this.experienceSlug,
-      )
-    },
-  },
+const props = defineProps<{
+  id: number
+  experienceSlug: string
+}>()
+
+const destination = computed<IData | undefined>(() => {
+  return sourceData.destinations.find((d) => d.id === props.id)
+})
+const experience = computed<IExperiences | undefined>(() => {
+  return destination.value?.experiences.find(
+    (exp) => exp.slug === props.experienceSlug,
+  )
 })
 </script>
 

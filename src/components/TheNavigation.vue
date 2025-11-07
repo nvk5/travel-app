@@ -1,25 +1,19 @@
-<script lang="ts">
-import { defineComponent } from 'vue'
+<script setup lang="ts">
+import { ref, watch } from 'vue'
 import { sourceData } from '@/data.ts'
-import { mapActions, mapState } from 'pinia'
+import { storeToRefs } from 'pinia'
 import { useAuthStore } from '@/stores/auth.ts'
-import type { IDestinations } from '@/types/dataBase.ts'
-export default defineComponent({
-  data: () => ({
-    destinations: sourceData.destinations as IDestinations,
-    showMenu: true,
-  }),
-  methods: {
-    ...mapActions(useAuthStore, ['logout']),
-  },
-  computed: {
-    ...mapState(useAuthStore, ['isLoggedIn']),
-  },
-  watch: {
-    $route() {
-      this.showMenu = false
-    },
-  },
+import type { IData } from '@/types/dataBase.ts'
+import { useRoute } from 'vue-router'
+
+const route = useRoute()
+const authStore = useAuthStore()
+const { isLoggedIn } = storeToRefs(authStore)
+const showMenu = ref<boolean>(false)
+const destinations = ref<IData[]>(sourceData.destinations)
+
+watch(route, () => {
+  showMenu.value = false
 })
 </script>
 <template>
@@ -49,7 +43,11 @@ export default defineComponent({
           >
         </li>
       </ul>
-      <button class="logout-btn" @click="logout" :class="{ show: showMenu }">
+      <button
+        class="logout-btn"
+        @click="authStore.logout()"
+        :class="{ show: showMenu }"
+      >
         Logout
       </button>
     </div>
